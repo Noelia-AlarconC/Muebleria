@@ -39,7 +39,7 @@ public class Mesa extends Mueble implements Armable{
     }
 
     @Override
-    double calcularPrecio() {
+    public int getPrecio() {
         int precio = 80000;
         if (this.forma == "Cuadrada"){
             precio+=5000;

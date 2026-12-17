@@ -48,7 +48,7 @@ public abstract class Mueble {
         this.idMueble = idMueble;
     }
 
-    abstract double calcularPrecio();
+    abstract int getPrecio();
 
 
 }

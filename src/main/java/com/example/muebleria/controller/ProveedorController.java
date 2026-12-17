@@ -3,7 +3,6 @@ package com.example.muebleria.controller;
 import com.example.muebleria.app.AppNavigator;
 import com.example.muebleria.dao.ProveedorDAO;
 import com.example.muebleria.model.*;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,15 +17,27 @@ public class ProveedorController {
     @FXML private TableColumn<Proveedor, String> colNombreMarca;
     @FXML private TableColumn<Proveedor, Integer> colTelefono;
 
+
+    @FXML private TextField txtIdMarca;
     @FXML private TextField txtNombreMarca;
     @FXML private TextField txtTelefono;
     @FXML private Label lblMensaje;
 
     private final ProveedorDAO proveedorDAO = new ProveedorDAO();
     private final ObservableList<Proveedor> listaProveedores = FXCollections.observableArrayList();
+    private Proveedor enEdicion;
 
     @FXML
     public void initialize() throws SQLException {
+        tablaMarca.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                try {
+                    seleccionarMarca();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
         colIdMarca.setCellValueFactory(new PropertyValueFactory<>("idProveedor"));
         colNombreMarca.setCellValueFactory(new PropertyValueFactory<>("nombreProveedor"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefonoContacto"));
@@ -40,12 +51,28 @@ public class ProveedorController {
 
     @FXML
     private void guardarMarca() throws SQLException {
-        String nombre=txtNombreMarca.getText();
-        String telefonoTxt=txtTelefono.getText();
-        int telefono=Integer.parseInt(telefonoTxt);
-        Proveedor proveedor = new Proveedor(1,nombre,telefono);
-        ProveedorDAO.insertar(proveedor);
+        int idProveedor = leerEntero(txtIdMarca.getText(), "id: debe ser un número entero.");
+        String nombreEmpresa=txtNombreMarca.getText();
+        if (nombreEmpresa == null) {throw new IllegalArgumentException("El nombre no puede estar vacio.");}
+        int telefonoContacto = leerEntero(txtTelefono.getText(), "telefono: debe ser un número entero.");
+        if (enEdicion == null) {
+            Proveedor pro = new Proveedor(idProveedor,nombreEmpresa,telefonoContacto);
+            ProveedorDAO.insertar(pro);
+        }else {
+            Proveedor pro = new Proveedor(idProveedor,nombreEmpresa,telefonoContacto);
+            ProveedorDAO.actualizar(pro);
+        }
+        enEdicion = null;
         limpiarFormulario();
+        cargarMarcas();
+    }
+
+    private int leerEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
     }
 
     @FXML
@@ -63,7 +90,7 @@ public class ProveedorController {
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText("¿Eliminar a " + seleccionado.getNombreProveedor() + "?");
         confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
-        confirmacion.showAndWait().filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
+        confirmacion.showAndWait().filter(respuesta -> respuesta == ButtonType.OK)
                 .ifPresent(respuesta -> {
                     try {
                         ProveedorDAO.eliminar(seleccionado.getIdProveedor());
@@ -84,7 +111,47 @@ public class ProveedorController {
     }
 
     @FXML
+    private void seleccionarMarca() throws SQLException {
+        Proveedor seleccionado = tablaMarca.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona una Marca");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
+            alerta.showAndWait();
+            return;
+        }
+        limpiarFormulario();
+        txtIdMarca.setText(Integer.toString(seleccionado.getIdProveedor()));
+        txtNombreMarca.setText(seleccionado.getNombreProveedor());
+        txtTelefono.setText(Integer.toString(seleccionado.getTelefonoContacto()));
+    }
+
+    @FXML
+    private void onEditar() {
+        Proveedor seleccionada = tablaMarca.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblMensaje.setText("Selecciona un tratamiento de la tabla para editar.");
+            return;
+        }
+        enEdicion = seleccionada;
+        lblMensaje.setText("Editando:" + seleccionada.getNombreProveedor());
+        txtIdMarca.setText(String.valueOf(seleccionada.getIdProveedor()));
+        txtNombreMarca.setText(seleccionada.getNombreProveedor());
+        txtTelefono.setText(String.valueOf(seleccionada.getTelefonoContacto()));
+        txtNombreMarca.requestFocus();
+
+    }
+
+    @FXML
+    private void onCancelar() {
+        limpiarFormulario();
+        lblMensaje.setText("Edición cancelada.");
+    }
+
+    @FXML
     private void limpiarFormulario() {
+        txtIdMarca.clear();
         txtNombreMarca.clear();
         txtTelefono.clear();
     }

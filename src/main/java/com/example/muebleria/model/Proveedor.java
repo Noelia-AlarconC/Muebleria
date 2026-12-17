@@ -37,4 +37,8 @@ public class Proveedor {
     public void setTelefonoContacto(int telefonoContacto) {
         this.telefonoContacto = telefonoContacto;
     }
+
+    public String toString() {
+        return nombreProveedor;
+    }
 }

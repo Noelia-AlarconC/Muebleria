@@ -13,7 +13,8 @@ public interface iMuebleriaDAO {
     static void insertar(Mueble mueble) throws SQLException {
     }
 
-    void actualizar(Mueble mueble) throws SQLException;
+    static void actualizar(Mueble mueble) throws SQLException {
+    }
 
     static void eliminar(int idMueble) throws SQLException {
     }

@@ -34,19 +34,22 @@
                 </columnConstraints>
                 <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField fx:id="txtNombreMueble" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <Label text="Stock" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                <TextField fx:id="txtStock" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <TextField fx:id="txtMaterial" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-            <Label text="Material" GridPane.rowIndex="4" />
-            <Label text="Proveedor" GridPane.rowIndex="3" />
-            <ComboBox fx:id="cmbProveedor" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtNombreMueble" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Stock" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtStock" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <TextField fx:id="txtMaterial" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label text="Material" GridPane.rowIndex="5" />
+            <Label text="Proveedor" GridPane.rowIndex="4" />
+            <ComboBox fx:id="cmbProveedor" prefWidth="150.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label disable="true" text="Id" visible="false" GridPane.rowIndex="1" />
+            <TextField fx:id="txtId" disable="true" editable="false" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <rowConstraints>
                <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints minHeight="10.0" prefHeight="30.0" />
+               <RowConstraints maxHeight="14.0" minHeight="0.0" prefHeight="0.0" />
+               <RowConstraints maxHeight="26.0" minHeight="7.0" prefHeight="26.0" />
+               <RowConstraints maxHeight="28.0" minHeight="8.0" prefHeight="28.0" />
+               <RowConstraints maxHeight="29.0" minHeight="10.0" prefHeight="29.0" />
                <RowConstraints minHeight="10.0" prefHeight="30.0" />
             </rowConstraints>
             </GridPane>
@@ -102,8 +105,8 @@
          <CheckBox fx:id="chkPuertas" mnemonicParsing="false" text="Tiene puertas?" />
          <Separator prefWidth="340.0" />
             <HBox spacing="8">
-                <Button defaultButton="true" onAction="#guardarProducto" prefHeight="24.0" prefWidth="176.0" text="Registrar" />
-                <Button prefHeight="24.0" prefWidth="159.0" text="Cancelar edición" />
+                <Button fx:id="btnRegistrar" defaultButton="true" onAction="#guardarProducto" prefHeight="24.0" prefWidth="176.0" text="Registrar" />
+                <Button onAction="#onCancelar" prefHeight="24.0" prefWidth="159.0" text="Cancelar edición" />
             </HBox>
          <Button mnemonicParsing="false" onAction="#abrirProveedores" prefHeight="35.0" prefWidth="340.0" text="Administrar proveedores" />
         </VBox>
@@ -112,16 +115,16 @@
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <TableView fx:id="tablaMueble" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colIdMueble" prefWidth="40" text="ID" />
-                    <TableColumn fx:id="colTipo" prefWidth="112" text="Tipo" />
-                    <TableColumn fx:id="colNombreMueble" prefWidth="266" text="Nombre" />
+                    <TableColumn fx:id="colIdMueble" prefWidth="72.0" text="ID" />
+                    <TableColumn fx:id="colTipo" prefWidth="104.0" text="Tipo" />
+                    <TableColumn fx:id="colNombreMueble" prefWidth="242.0" text="Nombre" />
                     <TableColumn fx:id="colStock" prefWidth="94" text="Stock" />
                     <TableColumn fx:id="colMarca" prefWidth="146" text="Proveedor" />
-                    <TableColumn fx:id="colPrecio" prefWidth="206" text="Precio" />
+                    <TableColumn fx:id="colPrecio" prefWidth="223.0" text="Precio" />
                 </columns>
             </TableView>
             <HBox spacing="8">
-                <Button text="Editar" />
+                <Button onAction="#onEditar" text="Editar" />
                 <Button onAction="#eliminar" text="Eliminar" />
             </HBox>
         </VBox>

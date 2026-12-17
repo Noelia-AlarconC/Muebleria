@@ -66,7 +66,7 @@ public class MuebleriaDAO implements iMuebleriaDAO {
     public static void insertar(Mueble mueble) throws SQLException {
         if (mueble instanceof Mesa) {
             Mesa mesa = (Mesa) mueble;
-            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, forma, ruedas, material, FK_idTipo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, forma, ruedas, material, FK_idTipo, idMueble) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, mesa.getNombreMueble());
@@ -76,11 +76,12 @@ public class MuebleriaDAO implements iMuebleriaDAO {
             ps.setBoolean(5, mesa.isRuedas());
             ps.setString(6,mesa.getMaterial());
             ps.setInt(7,1);
+            ps.setString(8,mesa.getIdMueble());
             ps.executeUpdate();
         }
         else if (mueble instanceof Biblioteca) {
             Biblioteca bibl = (Biblioteca) mueble;
-            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, repisas, puertas, material, FK_idTipo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, repisas, puertas, material, FK_idTipo, idMueble ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, bibl.getNombreMueble());
@@ -90,11 +91,12 @@ public class MuebleriaDAO implements iMuebleriaDAO {
             ps.setBoolean(5,bibl.isPuertas());
             ps.setString(6,bibl.getMaterial());
             ps.setInt(7,2);
+            ps.setString(8,bibl.getIdMueble());
             ps.executeUpdate();
         }
         else if (mueble instanceof Sofa) {
             Sofa sofa = (Sofa) mueble;
-            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, plazas, reclinables, FK_idTipo) VALUES (?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, plazas, reclinable, FK_idTipo, idMueble) VALUES (?, ?, ?, ?, ?, ?, ?)";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sofa.getNombreMueble());
@@ -103,15 +105,15 @@ public class MuebleriaDAO implements iMuebleriaDAO {
             ps.setInt(4,sofa.getPlazas());
             ps.setBoolean(5, sofa.isReclinable());
             ps.setInt(6,3);
+            ps.setString(7, sofa.getIdMueble());
             ps.executeUpdate();
         }
     }
 
-    @Override
-    public void actualizar(Mueble mueble) throws SQLException {
+    public static void actualizar(Mueble mueble) throws SQLException {
         if (mueble instanceof Mesa) {
             Mesa mesa = (Mesa) mueble;
-            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=?, ruedas=?, repisas=null, puertas=null, plazas=null, reclinables=null, material=?, FK_idTipo=1 WHERE idMueble = ?";
+            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=?, ruedas=?, repisas=null, puertas=null, plazas=null, reclinable=null, material=?, FK_idTipo=1 WHERE idMueble = ?";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, mesa.getNombreMueble());
@@ -125,7 +127,7 @@ public class MuebleriaDAO implements iMuebleriaDAO {
         }
         else if (mueble instanceof Biblioteca) {
             Biblioteca bibl = (Biblioteca) mueble;
-            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=null, ruedas=null, repisas=?, puertas=?, plazas=null, reclinables=null, material=?, FK_idTipo=2 WHERE idMueble = ?";
+            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=null, ruedas=null, repisas=?, puertas=?, plazas=null, reclinable=null, material=?, FK_idTipo=2 WHERE idMueble = ?";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, bibl.getNombreMueble());
@@ -139,7 +141,7 @@ public class MuebleriaDAO implements iMuebleriaDAO {
         }
         else if (mueble instanceof Sofa) {
             Sofa sofa = (Sofa) mueble;
-            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=null, ruedas=null, repisas=null, puertas=null, plazas=?, reclinables=?, material=null, FK_idTipo=3 WHERE idMueble = ?";
+            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, FK_idProveedor=?, forma=null, ruedas=null, repisas=null, puertas=null, plazas=?, reclinable=?, material=null, FK_idTipo=3 WHERE idMueble = ?";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sofa.getNombreMueble());

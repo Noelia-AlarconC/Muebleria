@@ -3,6 +3,7 @@ package com.example.muebleria.controller;
 
 import com.example.muebleria.app.AppNavigator;
 import com.example.muebleria.dao.MuebleriaDAO;
+import com.example.muebleria.dao.ProveedorDAO;
 import com.example.muebleria.model.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -12,6 +13,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.sql.SQLException;
+import java.util.List;
 
 public class MuebleriaController {
     @FXML private TableView<Mueble> tablaMueble;
@@ -24,9 +26,8 @@ public class MuebleriaController {
 
     @FXML private ComboBox cmbTipo;
     @FXML private TextField txtId;
-    @FXML private ComboBox cmbProveedor;
+    @FXML private ComboBox<Proveedor> cmbProveedor;
     @FXML private TextField txtNombreMueble;
-    @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
     @FXML private TextField txtMaterial;
     @FXML private ComboBox cmbForma;
@@ -39,10 +40,12 @@ public class MuebleriaController {
 
     private final MuebleriaDAO muebleriaDao = new MuebleriaDAO();
     private final ObservableList<Mueble> listaMuebles = FXCollections.observableArrayList();
+    private final ProveedorDAO proveedorDao = new ProveedorDAO();
+    private Mueble enEdicion;
 
     @FXML
     public void initialize() throws SQLException {
-        cmbTipo.getItems().addAll("Mesa","Bibilioteca","Sofa");
+        cmbTipo.getItems().addAll("Mesa","Biblioteca","Sofa");
         cmbForma.getItems().addAll("Redonda","Cuadrada","Rectangular");
         colIdMueble.setCellValueFactory(new PropertyValueFactory<>("idMueble"));
         colTipo.setCellValueFactory(cellData -> {
@@ -63,6 +66,14 @@ public class MuebleriaController {
         colMarca.setCellValueFactory(new PropertyValueFactory<>("idProveedor"));
         tablaMueble.setItems(getMuebles());
         cargarProductos();
+        cargarMarcas();
+        limpiarFormulario();
+    }
+
+    private void cargarMarcas() throws SQLException {
+        List<Proveedor> marca = proveedorDao.obtenerProveedores();
+        ObservableList<Proveedor> lista = FXCollections.observableArrayList(marca);
+        cmbProveedor.setItems(lista);
     }
 
     private ObservableList<Mueble> getMuebles() {
@@ -72,34 +83,72 @@ public class MuebleriaController {
     @FXML
     private void guardarProducto() throws SQLException {
             String id=txtId.getText();
+            if (id == null) {throw new IllegalArgumentException("La id no puede estar vacia.");}
             String nombre=txtNombreMueble.getText();
-            String proveedorTxt = cmbProveedor.getValue().toString();
-            String stockTxt = txtStock.getText();
+            if (nombre == null) {throw new IllegalArgumentException("El nombre no puede estar vacio.");}
+            Proveedor proveedorTxt = cmbProveedor.getValue();
+            if (proveedorTxt == null) {throw new IllegalArgumentException("El proveedor no puede estar vacio.");}
             String material = txtMaterial.getText();
-            String repisasTxt = txtRepisas.getText();
+            if (material == null && !cmbTipo.getValue().equals("Sofa")) {throw new IllegalArgumentException("El material no puede estar vacio.");}
             boolean puertas = chkPuertas.isSelected();
-            String forma = cmbForma.getValue().toString();
+            if (cmbForma.getValue() == null && "Mesa".equals(cmbTipo.getValue())) {throw new IllegalArgumentException("Selecciona una forma.");}
+            String forma = (cmbForma.getValue() != null) ? cmbForma.getValue().toString() : "";
             boolean ruedas = chkRuedas.isSelected();
-            String plazasTxt = txtPlazas.getText();
             boolean reclinable = chkReclinable.isSelected();
 
-            int stock = Integer.parseInt(stockTxt);
-            int plazas = Integer.parseInt(plazasTxt);
-            int proveedor = Integer.parseInt(proveedorTxt);
-            int repisas = Integer.parseInt(repisasTxt);
-
-        if (cmbTipo.getValue().equals("Mesa")) {
-            Mesa m= new Mesa(id,nombre,stock,proveedor,forma,ruedas,material);
-            MuebleriaDAO.insertar(m);
+            int stock = leerEntero(txtStock.getText(), "stock: debe ser un número entero.");
+            int plazas = 0;
+            if ("Sofa".equals(cmbTipo.getValue())) {plazas = leerEntero(txtPlazas.getText(), "Plazas: debe ser un número entero.");
+            if (plazas < 1 || plazas > 6) {throw new IllegalArgumentException("El sofá tiene que ser de 1 a 6 plazas.");}}
+            int idMarca = proveedorTxt.getIdProveedor();
+            int repisas = 0;
+            if ("Biblioteca".equals(cmbTipo.getValue())) {repisas = leerEntero(txtRepisas.getText(), "repisas: debe ser un número entero.");
+            if (repisas < 2 || repisas > 10) {throw new IllegalArgumentException("Las bibliotecas deben tener entre 2 a 10 repisas.");}}
+        if (enEdicion == null) {
+            if (cmbTipo.getValue().equals("Mesa")) {
+                Mesa m = new Mesa(id, nombre, stock, idMarca, forma, ruedas, material);
+                MuebleriaDAO.insertar(m);
+            } else if (cmbTipo.getValue().equals("Biblioteca")) {
+                Biblioteca b = new Biblioteca(id, nombre, stock, idMarca, repisas, puertas, material);
+                MuebleriaDAO.insertar(b);
+            } else if (cmbTipo.getValue().equals("Sofa")) {
+                Sofa s = new Sofa(id, nombre, stock, idMarca, plazas, reclinable);
+                MuebleriaDAO.insertar(s);
+            }
+        }else {
+            if (cmbTipo.getValue().equals("Mesa")) {
+                Mesa m = new Mesa(id, nombre, stock, idMarca, forma, ruedas, material);
+                MuebleriaDAO.actualizar(m);
+            } else if (cmbTipo.getValue().equals("Biblioteca")) {
+                Biblioteca b = new Biblioteca(id, nombre, stock, idMarca, repisas, puertas, material);
+                MuebleriaDAO.actualizar(b);
+            } else if (cmbTipo.getValue().equals("Sofa")) {
+                Sofa s = new Sofa(id, nombre, stock, idMarca, plazas, reclinable);
+                MuebleriaDAO.actualizar(s);
+            }
         }
-        else  if (cmbTipo.getValue().equals("Biblioteca")){
-            Biblioteca b = new Biblioteca(id,nombre,stock,proveedor, repisas, puertas, material);
-            MuebleriaDAO.insertar(b);
-        } else {
-            Sofa s = new Sofa(id, nombre, stock, proveedor, plazas, reclinable);
-            MuebleriaDAO.insertar(s);
-        }
+            enEdicion = null;
             limpiarFormulario();
+            cargarProductos();
+    }
+
+    private void seleccionarMarca(int idProveedor) {
+        for (Proveedor proveedor : cmbProveedor.getItems()) {
+            if (proveedor.getIdProveedor() == idProveedor) {
+                cmbProveedor.getSelectionModel().select(proveedor);
+                return;
+            }
+        }
+        cmbProveedor.getSelectionModel().clearSelection();
+        cmbProveedor.setValue(null);
+    }
+    
+    private int leerEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
     }
 
     @FXML
@@ -128,6 +177,50 @@ public class MuebleriaController {
         cargarProductos();
     }
 
+    @FXML
+    private void onEditar() {
+        limpiarFormulario();
+        Mueble seleccionada = tablaMueble.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblEstado.setText("Selecciona un tratamiento de la tabla para editar.");
+            return;
+        }
+        enEdicion = seleccionada;
+        lblEstado.setText("Editando:" + seleccionada.getNombreMueble());
+            String tipo="";
+            if (seleccionada instanceof Sofa) {
+                tipo = "Sofa";
+            } else if (seleccionada instanceof Mesa) {
+                tipo = "Mesa";
+            }else if (seleccionada instanceof Biblioteca) {
+                tipo = "Biblioteca";
+            }
+        cmbTipo.setValue(tipo);
+        txtId.setText(seleccionada.getIdMueble());
+        seleccionarMarca(seleccionada.getIdProveedor());
+        txtNombreMueble.setText(seleccionada.getNombreMueble());
+        txtStock.setText(String.valueOf(seleccionada.getStock()));
+        if (seleccionada instanceof Mesa mesa) {
+            txtMaterial.setText(mesa.getMaterial());
+            cmbForma.setValue(mesa.getForma());
+            chkRuedas.setSelected(mesa.isRuedas());
+        } else if (seleccionada instanceof Biblioteca biblioteca) {
+            txtRepisas.setText(String.valueOf(biblioteca.getCantidadRepisas()));
+            txtMaterial.setText(biblioteca.getMaterial());
+            chkPuertas.setSelected(biblioteca.isPuertas());
+        } else if (seleccionada instanceof Sofa sofa) {
+            txtPlazas.setText(String.valueOf(sofa.getPlazas()));
+            chkReclinable.setSelected(sofa.isReclinable());
+        }
+        txtNombreMueble.requestFocus();
+
+    }
+
+    @FXML
+    private void onCancelar() {
+        limpiarFormulario();
+        lblEstado.setText("Edición cancelada.");
+    }
 
 
     private void cargarProductos() throws SQLException {
@@ -141,8 +234,18 @@ public class MuebleriaController {
 
     @FXML
     private void limpiarFormulario() {
+        cmbTipo.setValue(null);
+        txtId.clear();
         txtNombreMueble.clear();
         txtStock.clear();
+        cmbProveedor.setValue(null);
+        txtMaterial.clear();
+        cmbForma.setValue(null);
+        chkRuedas.setSelected(false);
+        txtPlazas.clear();
+        chkReclinable.setSelected(false);
+        txtRepisas.clear();
+        chkPuertas.setSelected(false);
     }
 
     @FXML

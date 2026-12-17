@@ -49,14 +49,15 @@
                <TextField fx:id="txtNombreMarca" GridPane.rowIndex="1" />
                <TextField fx:id="txtTelefono" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                    <Button defaultButton="true" onAction="#guardarMarca" prefHeight="24.0" prefWidth="80.0" text="Registrar" GridPane.columnIndex="4" />
-                   <Button prefHeight="24.0" prefWidth="130.0" text="Editar" GridPane.columnIndex="5" />
-                   <Button prefHeight="24.0" prefWidth="131.0" text="Cancelar edición" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                   <Button onAction="#onEditar" prefHeight="24.0" prefWidth="130.0" text="Editar" GridPane.columnIndex="5" />
+                   <Button onAction="#onCancelar" prefHeight="24.0" prefWidth="131.0" text="Cancelar edición" GridPane.columnIndex="5" GridPane.rowIndex="1" />
                    <Button onAction="#eliminarMarca" prefHeight="24.0" prefWidth="82.0" text="Eliminar" GridPane.columnIndex="4" GridPane.rowIndex="1" />
             </children>
          </GridPane>
          <Button contentDisplay="RIGHT" mnemonicParsing="false" onAction="#volverMuebleria" prefHeight="24.0" prefWidth="423.0" text="Volver a productos" textAlignment="CENTER" />
         </VBox>
     </HBox>
+   <TextField fx:id="txtIdMarca" disable="true" editable="false" prefHeight="0.0" prefWidth="0.0" visible="false" />
 
     <!-- Área de mensajes -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" />

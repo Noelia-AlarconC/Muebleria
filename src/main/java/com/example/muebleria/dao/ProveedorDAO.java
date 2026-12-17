@@ -40,7 +40,7 @@ public class ProveedorDAO {
         ps.executeUpdate();
     }
 
-    public void actualizar(Proveedor proveedor) throws SQLException {
+    public static void actualizar(Proveedor proveedor) throws SQLException {
         String sql = "UPDATE Proveedor SET nombre = ?, telefono = ? WHERE id = ?";
         Connection con = ConexionMuebleria.getConnection();
         PreparedStatement ps = con.prepareStatement(sql);

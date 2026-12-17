@@ -1,12 +1,12 @@
 package com.example.muebleria.model;
 
-public class biblioteca extends Mueble implements Armable{
+public class Biblioteca extends Mueble implements Armable{
 
     private int cantidadRepisas;
     private boolean puertas;
     private String material;
 
-    public biblioteca(String idMueble, String nombreMueble, int stock, int proveedor, int cantidadRepisas, boolean puertas, String material) {
+    public Biblioteca(String idMueble, String nombreMueble, int stock, int proveedor, int cantidadRepisas, boolean puertas, String material) {
         super(idMueble, nombreMueble, stock, proveedor);
         this.cantidadRepisas = cantidadRepisas;
         this.puertas = puertas;

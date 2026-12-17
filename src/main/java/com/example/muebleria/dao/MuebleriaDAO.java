@@ -1,0 +1,165 @@
+package com.example.muebleria.dao;
+
+import com.example.muebleria.database.ConexionMuebleria;
+import com.example.muebleria.model.Biblioteca;
+import com.example.muebleria.model.Mesa;
+import com.example.muebleria.model.Mueble;
+import com.example.muebleria.model.Sofa;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MuebleriaDAO implements iMuebleriaDAO {
+
+    @Override
+    public List<Mueble> obtenerMuebles() throws SQLException {
+        List<Mueble> listaMuebles = new ArrayList<>();
+
+        String sql = "SELECT * FROM Mueble";
+        try (Connection con = ConexionMuebleria.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            int tipo;
+            while (rs.next()) {
+                tipo = rs.getInt("id_tipo");
+                if (tipo == 1) {
+                    listaMuebles.add(new Mesa(
+                            rs.getString("idMueble"),
+                            rs.getString("nombreMueble"),
+                            rs.getInt("stock"),
+                            rs.getInt("idProveedor"),
+                            rs.getString("forma"),
+                            rs.getBoolean("ruedas"),
+                            rs.getString("material")
+
+                    ));
+                } else if (tipo == 2) {
+                    listaMuebles.add(new Biblioteca(
+                            rs.getString("idMueble"),
+                            rs.getString("nombreMueble"),
+                            rs.getInt("stock"),
+                            rs.getInt("idProveedor"),
+                            rs.getInt("repisas"),
+                            rs.getBoolean("puertas"),
+                            rs.getString("material")
+                    ));
+                } else if (tipo == 3) {
+                    listaMuebles.add(new Sofa(
+                            rs.getString("idMueble"),
+                            rs.getString("nombreMueble"),
+                            rs.getInt("stock"),
+                            rs.getInt("id_proveedor"),
+                            rs.getInt("plazas"),
+                            rs.getBoolean("reclinable")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return listaMuebles;
+    }
+
+    @Override
+    public void insertar(Mueble mueble) throws SQLException {
+        if (mueble instanceof Mesa) {
+            Mesa mesa = (Mesa) mueble;
+            String sql = "INSERT INTO mueble(nombreMueble, stock, idProveedor, forma, ruedas, material, id_tipo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, mesa.getNombreMueble());
+            ps.setInt(2, mesa.getStock());
+            ps.setInt(3, mesa.getIdProveedor());
+            ps.setString(4, mesa.getForma());
+            ps.setBoolean(5, mesa.isRuedas());
+            ps.setString(6,mesa.getMaterial());
+            ps.setInt(7,1);
+            ps.executeUpdate();
+        }
+        else if (mueble instanceof Biblioteca) {
+            Biblioteca bibl = (Biblioteca) mueble;
+            String sql = "INSERT INTO mueble(nombreMueble, stock, idProveedor, repisas, puertas, material, id_tipo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, bibl.getNombreMueble());
+            ps.setInt(2, bibl.getStock());
+            ps.setInt(3, bibl.getIdProveedor());
+            ps.setInt(4,bibl.getCantidadRepisas());
+            ps.setBoolean(5,bibl.isPuertas());
+            ps.setString(6,bibl.getMaterial());
+            ps.setInt(7,2);
+            ps.executeUpdate();
+        }
+        else if (mueble instanceof Sofa) {
+            Sofa sofa = (Sofa) mueble;
+            String sql = "INSERT INTO mueble(nombreMueble, stock, idProveedor, plazas, reclinables, id_tipo) VALUES (?, ?, ?, ?, ?, ?)";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, sofa.getNombreMueble());
+            ps.setInt(2, sofa.getStock());
+            ps.setInt(3, sofa.getIdProveedor());
+            ps.setInt(4,sofa.getPlazas());
+            ps.setBoolean(5, sofa.isReclinable());
+            ps.setInt(6,3);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void actualizar(Mueble mueble) throws SQLException {
+        if (mueble instanceof Mesa) {
+            Mesa mesa = (Mesa) mueble;
+            String sql = "UPDATE mueble SET nombreMueble=?, stock=?, idProveedor=?, forma=?, ruedas=?, repisas=null, puertas=null, plazas=null, reclinables=null, material=?, id_tipo=1 WHERE idMueble = ?";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, mesa.getNombreMueble());
+            ps.setInt(2, mesa.getStock());
+            ps.setInt(3, mesa.getIdProveedor());
+            ps.setString(4, mesa.getForma());
+            ps.setBoolean(5, mesa.isRuedas());
+            ps.setString(6,mesa.getMaterial());
+            ps.setString(7, mesa.getIdMueble());
+            ps.executeUpdate();
+        }
+        else if (mueble instanceof Biblioteca) {
+            Biblioteca bibl = (Biblioteca) mueble;
+            String sql = "nombreMueble=?, stock=?, idProveedor=?, forma=null, ruedas=null, repisas=?, puertas=?, plazas=null, reclinables=null, material=?, id_tipo=2 WHERE idMueble = ?";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, bibl.getNombreMueble());
+            ps.setInt(2, bibl.getStock());
+            ps.setInt(3, bibl.getIdProveedor());
+            ps.setInt(4,bibl.getCantidadRepisas());
+            ps.setBoolean(5,bibl.isPuertas());
+            ps.setString(6,bibl.getMaterial());
+            ps.setString(7,bibl.getIdMueble());
+            ps.executeUpdate();
+        }
+        else if (mueble instanceof Sofa) {
+            Sofa sofa = (Sofa) mueble;
+            String sql = "nombreMueble=?, stock=?, idProveedor=?, forma=null, ruedas=null, repisas=null, puertas=null, plazas=?, reclinables=?, material=null, id_tipo=3 WHERE idMueble = ?";
+            Connection con = ConexionMuebleria.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, sofa.getNombreMueble());
+            ps.setInt(2, sofa.getStock());
+            ps.setInt(3, sofa.getIdProveedor());
+            ps.setInt(4,sofa.getPlazas());
+            ps.setBoolean(5, sofa.isReclinable());
+            ps.setString(6,sofa.getIdMueble());
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void eliminar(String idMueble) throws SQLException {
+        String sql = "DELETE FROM mueble WHERE idMueble = ?";
+        Connection con = ConexionMuebleria.getConnection();
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setString(1, idMueble);
+        ps.executeUpdate();
+    }
+}

@@ -66,7 +66,7 @@ public class MuebleriaDAO implements iMuebleriaDAO {
     public static void insertar(Mueble mueble) throws SQLException {
         if (mueble instanceof Mesa) {
             Mesa mesa = (Mesa) mueble;
-            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, forma, ruedas, material, FK_idTipo, idMueble) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO mueble(nombreMueble, stock, FK_idProveedor, forma, ruedas, material, FK_idTipo, idMueble) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
             Connection con = ConexionMuebleria.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, mesa.getNombreMueble());

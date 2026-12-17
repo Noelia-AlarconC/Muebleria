@@ -6,11 +6,15 @@ import java.util.List;
 
 public interface iMuebleriaDAO {
 
-    List<Mueble> obtenerMuebles() throws SQLException;
+    static List<Mueble> obtenerMuebles() throws SQLException {
+        return null;
+    }
 
-    void insertar(Mueble mueble) throws SQLException;
+    static void insertar(Mueble mueble) throws SQLException {
+    }
 
     void actualizar(Mueble mueble) throws SQLException;
 
-    void eliminar(String idMueble) throws SQLException;
+    static void eliminar(int idMueble) throws SQLException {
+    }
 }

@@ -5,7 +5,7 @@ public class Sofa extends Mueble {
     private int plazas;
     private boolean reclinable;
 
-    public Sofa (String idMueble, String nombreMueble, int stock, int proveedor, int plazas, boolean reclinable) {
+    public Sofa (int idMueble, String nombreMueble, int stock, int proveedor, int plazas, boolean reclinable) {
         super (idMueble, nombreMueble, stock, proveedor);
         this.plazas = plazas;
         this.reclinable = reclinable;

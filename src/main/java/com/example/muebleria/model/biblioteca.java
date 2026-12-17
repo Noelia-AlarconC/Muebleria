@@ -6,7 +6,7 @@ public class Biblioteca extends Mueble implements Armable{
     private boolean puertas;
     private String material;
 
-    public Biblioteca(String idMueble, String nombreMueble, int stock, int proveedor, int cantidadRepisas, boolean puertas, String material) {
+    public Biblioteca(int idMueble, String nombreMueble, int stock, int proveedor, int cantidadRepisas, boolean puertas, String material) {
         super(idMueble, nombreMueble, stock, proveedor);
         this.cantidadRepisas = cantidadRepisas;
         this.puertas = puertas;

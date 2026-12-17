@@ -6,7 +6,7 @@ public class Mesa extends Mueble implements Armable{
     private boolean ruedas;
     private String material;
 
-    public Mesa(String idMueble, String nombreMueble, int stock, int proveedor, String forma, boolean ruedas, String material) {
+    public Mesa(int idMueble, String nombreMueble, int stock, int proveedor, String forma, boolean ruedas, String material) {
         super(idMueble, nombreMueble, stock, proveedor);
         this.forma = forma;
         this.ruedas = ruedas;

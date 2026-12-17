@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="673" prefWidth="692.0" spacing="12" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonrisasana.controller.MainController">
+<VBox prefHeight="673" prefWidth="692.0" spacing="12" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.muebleria.controller.ProveedorController">
     <padding>
         <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
@@ -23,10 +23,10 @@
 
                  <!-- Tabla -->
         <VBox spacing="8" HBox.hgrow="ALWAYS">
-            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaMarca" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colId" prefWidth="73.0" text="ID" />
-                    <TableColumn fx:id="colNombre" prefWidth="279.0" text="Nombre" />
+                    <TableColumn fx:id="colIdMarca" prefWidth="73.0" text="ID" />
+                    <TableColumn fx:id="colNombreMarca" prefWidth="279.0" text="Nombre" />
                     <TableColumn fx:id="colTelefono" prefWidth="307.0" text="Telefono" />
                 </columns>
             </TableView>
@@ -46,15 +46,15 @@
             <children>
                <Label text="Nombre proveedor" />
                <Label text="Telefono de contacto" GridPane.columnIndex="2" />
-               <TextField GridPane.rowIndex="1" />
-               <TextField GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                   <Button fx:id="btnRegistrar" defaultButton="true" onAction="#onRegistrar" prefHeight="24.0" prefWidth="80.0" text="Registrar" GridPane.columnIndex="4" />
-                   <Button onAction="#onEditar" prefHeight="24.0" prefWidth="130.0" text="Editar" GridPane.columnIndex="5" />
-                   <Button fx:id="btnCancelar" onAction="#onCancelar" prefHeight="24.0" prefWidth="131.0" text="Cancelar edición" GridPane.columnIndex="5" GridPane.rowIndex="1" />
-                   <Button onAction="#onEliminar" prefHeight="24.0" prefWidth="82.0" text="Eliminar" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+               <TextField fx:id="txtNombreMarca" GridPane.rowIndex="1" />
+               <TextField fx:id="txtTelefono" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                   <Button defaultButton="true" onAction="#guardarMarca" prefHeight="24.0" prefWidth="80.0" text="Registrar" GridPane.columnIndex="4" />
+                   <Button prefHeight="24.0" prefWidth="130.0" text="Editar" GridPane.columnIndex="5" />
+                   <Button prefHeight="24.0" prefWidth="131.0" text="Cancelar edición" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                   <Button onAction="#eliminarMarca" prefHeight="24.0" prefWidth="82.0" text="Eliminar" GridPane.columnIndex="4" GridPane.rowIndex="1" />
             </children>
          </GridPane>
-         <Button contentDisplay="RIGHT" mnemonicParsing="false" onAction="#AbrirMarcas" prefHeight="24.0" prefWidth="423.0" text="Volver a productos" textAlignment="CENTER" />
+         <Button contentDisplay="RIGHT" mnemonicParsing="false" onAction="#volverMuebleria" prefHeight="24.0" prefWidth="423.0" text="Volver a productos" textAlignment="CENTER" />
         </VBox>
     </HBox>
 

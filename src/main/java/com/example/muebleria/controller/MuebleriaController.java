@@ -1,6 +1,7 @@
 
 package com.example.muebleria.controller;
 
+import com.example.muebleria.app.AppNavigator;
 import com.example.muebleria.dao.MuebleriaDAO;
 import com.example.muebleria.model.*;
 import javafx.beans.property.SimpleStringProperty;
@@ -10,21 +11,21 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.math.BigDecimal;
 import java.sql.SQLException;
 
 public class MuebleriaController {
-    @FXML private TableView<Mueble> tablaProductos;
-    @FXML private TableColumn<Mueble, Integer> colId;
+    @FXML private TableView<Mueble> tablaMueble;
+    @FXML private TableColumn<Mueble, Integer> colIdMueble;
     @FXML private TableColumn<Mueble, String> colTipo;
-    @FXML private TableColumn<Mueble, String> colNombre;
+    @FXML private TableColumn<Mueble, String> colNombreMueble;
     @FXML private TableColumn<Mueble, Integer> colStock;
-    @FXML private TableColumn<Proveedor, String> colProveedor;
-    @FXML private TableColumn<Mueble, BigDecimal> colPrecio;
+    @FXML private TableColumn<Proveedor, String> colMarca;
+    @FXML private TableColumn<Mueble, Integer> colPrecio;
 
     @FXML private ComboBox cmbTipo;
+    @FXML private TextField txtId;
     @FXML private ComboBox cmbProveedor;
-    @FXML private TextField txtNombre;
+    @FXML private TextField txtNombreMueble;
     @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
     @FXML private TextField txtMaterial;
@@ -43,7 +44,7 @@ public class MuebleriaController {
     public void initialize() throws SQLException {
         cmbTipo.getItems().addAll("Mesa","Bibilioteca","Sofa");
         cmbForma.getItems().addAll("Redonda","Cuadrada","Rectangular");
-        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colIdMueble.setCellValueFactory(new PropertyValueFactory<>("idMueble"));
         colTipo.setCellValueFactory(cellData -> {
             Mueble prod = cellData.getValue();
             String tipo="";
@@ -56,19 +57,22 @@ public class MuebleriaController {
             }
             return new SimpleStringProperty(tipo);
         });
-        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colNombreMueble.setCellValueFactory(new PropertyValueFactory<>("nombreMueble"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        colProveedor.setCellValueFactory(new PropertyValueFactory<>(""));
-        tablaProductos.setItems(getMuebles());
+        colMarca.setCellValueFactory(new PropertyValueFactory<>("idProveedor"));
+        tablaMueble.setItems(getMuebles());
         cargarProductos();
     }
+
     private ObservableList<Mueble> getMuebles() {
         return listaMuebles;
     }
+
     @FXML
     private void guardarProducto() throws SQLException {
-            String nombre=txtNombre.getText();
+            String id=txtId.getText();
+            String nombre=txtNombreMueble.getText();
             String proveedorTxt = cmbProveedor.getValue().toString();
             String stockTxt = txtStock.getText();
             String material = txtMaterial.getText();
@@ -81,18 +85,18 @@ public class MuebleriaController {
 
             int stock = Integer.parseInt(stockTxt);
             int plazas = Integer.parseInt(plazasTxt);
-            int proveedor = 100;
+            int proveedor = Integer.parseInt(proveedorTxt);
             int repisas = Integer.parseInt(repisasTxt);
 
         if (cmbTipo.getValue().equals("Mesa")) {
-            Mesa m= new Mesa(0,nombre,stock,proveedor,forma,ruedas,material);
+            Mesa m= new Mesa(id,nombre,stock,proveedor,forma,ruedas,material);
             MuebleriaDAO.insertar(m);
         }
         else  if (cmbTipo.getValue().equals("Biblioteca")){
-            Biblioteca b = new Biblioteca(0,nombre,stock,proveedor, repisas, puertas, material);
+            Biblioteca b = new Biblioteca(id,nombre,stock,proveedor, repisas, puertas, material);
             MuebleriaDAO.insertar(b);
         } else {
-            Sofa s = new Sofa(0, nombre, stock, proveedor, plazas, reclinable);
+            Sofa s = new Sofa(id, nombre, stock, proveedor, plazas, reclinable);
             MuebleriaDAO.insertar(s);
         }
             limpiarFormulario();
@@ -100,7 +104,7 @@ public class MuebleriaController {
 
     @FXML
     private void eliminar() throws SQLException {
-        Mueble seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        Mueble seleccionado = tablaMueble.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Selecciona un Producto");
@@ -137,9 +141,13 @@ public class MuebleriaController {
 
     @FXML
     private void limpiarFormulario() {
-        txtNombre.clear();
-        txtPrecio.clear();
+        txtNombreMueble.clear();
         txtStock.clear();
+    }
+
+    @FXML
+    private void abrirProveedores() {
+        AppNavigator.showView("Marca-view.fxml", "Registrar Proveedor");
     }
 
     private void mostrarError(String mensaje, Exception e) {

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProveedorDAO {
-    public List<Proveedor> obtenerProveedores() throws SQLException {
+    public static List<Proveedor> obtenerProveedores() throws SQLException {
         List<Proveedor> listaProveedores = new ArrayList<>();
 
         String sql = "SELECT * FROM Proveedor";
@@ -20,8 +20,8 @@ public class ProveedorDAO {
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
             listaProveedores.add(new Proveedor(
-                    rs.getInt("id"),
-                    rs.getString("nombre"),
+                    rs.getInt("idProveedor"),
+                    rs.getString("nombreProveedor"),
                     rs.getInt("telefono")
             ));
             }
@@ -31,8 +31,8 @@ public class ProveedorDAO {
         return listaProveedores;
     }
 
-    public void insertar(Proveedor proveedor) throws SQLException {
-        String sql = "INSERT INTO Proveedor (nombre, telefono) VALUES (?, ?)";
+    public static void insertar(Proveedor proveedor) throws SQLException {
+        String sql = "INSERT INTO Proveedor (nombreProveedor, telefono) VALUES (?, ?)";
         Connection con = ConexionMuebleria.getConnection();
         PreparedStatement ps = con.prepareStatement(sql);
         ps.setString(1, proveedor.getNombreProveedor());
@@ -50,8 +50,8 @@ public class ProveedorDAO {
         ps.executeUpdate();
     }
 
-    public void eliminar(int id) throws SQLException {
-    String sql = "DELETE FROM Proveedor WHERE id = ?";
+    public static void eliminar(int id) throws SQLException {
+    String sql = "DELETE FROM Proveedor WHERE idProveedor = ?";
     Connection con = ConexionMuebleria.getConnection();
     PreparedStatement ps = con.prepareStatement(sql);
     ps.setInt(1, id);

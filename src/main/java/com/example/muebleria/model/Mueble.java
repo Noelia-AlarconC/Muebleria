@@ -1,7 +1,7 @@
 package com.example.muebleria.model;
 
 public abstract class Mueble {
-    private int idMueble;
+    private String idMueble;
     private String nombreMueble;
     private int stock;
     private int idProveedor;
@@ -9,7 +9,7 @@ public abstract class Mueble {
     public Mueble() {
     }
 
-    public Mueble(int idMueble, String nombreMueble, int stock, int proveedor) {
+    public Mueble(String idMueble, String nombreMueble, int stock, int proveedor) {
         this.idMueble = idMueble;
         this.nombreMueble = nombreMueble;
         this.stock = stock;
@@ -40,15 +40,15 @@ public abstract class Mueble {
         this.nombreMueble = nombreMueble;
     }
 
-    public int getIdMueble() {
+    public String getIdMueble() {
         return idMueble;
     }
 
-    public void setIdMueble(int idMueble) {
+    public void setIdMueble(String idMueble) {
         this.idMueble = idMueble;
     }
 
-    abstract double calcularPrecio();
+    abstract int getPrecio();
 
 
 }
